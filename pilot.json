@@ -1,0 +1,13 @@
+{
+  "seed": "comment-bench-pilot-1",
+  "size": 2,
+  "repetitions": 3,
+  "variants": ["original", "none", "no-inline", "no-jsdoc"],
+  "zones": ["UTC", "America/New_York", "Europe/Berlin", "Asia/Kathmandu"],
+  "turns": 24,
+  "maxOutput": 2048,
+  "maxTokens": 120000,
+  "models": [
+    { "id": "gpt-4.1-mini-2025-04-14", "input": 0.40, "cached": 0.10, "output": 1.60 }
+  ]
+}

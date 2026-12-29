@@ -65,6 +65,12 @@ Provide only a reproducible public API call with its time zone, observed result 
 
 Never expose the hidden cases, their names, test diffs, solution or repository history in the workspace. Verify the visible suite passes on the broken snapshot after withholding cases. Re-run the revealed example **and** the hidden ones during grading. A patch hard-coding the shown answer must not be sufficient. If a holdout is just a duplicate of the prompt, exclude the task before sampling.
 
+## Models
+
+Use [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini) (`gpt-5.4-mini-2026-03-17`) for the pilot and as the primary model in both main studies. Repeat the main comparisons on [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4) (`gpt-5.4-2026-03-05`) using the same main tasks. Both have dated snapshots, Chat Completions and function calling. Use `medium` reasoning effort for both, with identical tools and limits. Check access, tool compatibility, response truncation and current pricing before freezing a main plan. If a snapshot is unavailable, publish an amendment rather than silently switching.
+
+The smaller model keeps pilot costs down. The second tests whether the effect persists at a different capability level within the same family. Compare comment policies **within** each model, not raw token totals between models. This is not evidence about other providers or agent products.
+
 ## Execution and scoring
 
 - Freeze tasks before viewing agent performance. Two reviewers independently apply the eligibility rubric to ambiguous defects using failures and comment-stripped diffs, without model output. Record disagreements and adjudication. Publish excluded IDs and reasons. Never replace a task because all agents succeeded or failed.
@@ -79,6 +85,12 @@ Analyze each population and model separately. Give each task equal weight. Compu
 
 Resample whole tasks with replacement for 2,000 paired bootstrap draws, retaining all conditions and repetitions, and recompute each statistic including cost ratios. Show 95% percentile intervals, suppressing undefined intervals. Report per-module sensitivity for correlated historical fixes. Treat secondary comparisons as exploratory. No significance claims from pilot data or tiny pools.
 
-**Proposed decision rule for review:** consider stripping economically preferable only if the lower confidence bound for the resolution difference is above −5 percentage points and the upper bound for the stripped/original cost-per-resolution ratio is below 0.90. Report raw token changes independently. These are value judgments, not universal cutoffs. If precision is insufficient, say so. Failing this rule does not prove comments help. Limit the decision to the specified model and population.
+### What counts as a clear token win?
+
+For each matched pair (same task, model and repetition), report **both passed, only original passed, only variant passed, or neither passed**. Equal overall pass rates can hide different tasks solved. Do not assign a dollar or token value to a lost fix.
+
+When both pass, compare total input plus output tokens summed across all calls in each attempt. Count cached input and reasoning once, not as extra tokens. A **clear token win on this pair** means the lower total is at least 15% below the higher total: `100 × lower ≤ 85 × higher`, with a positive higher total. The rule is symmetric. For example, 17,000 vs 20,000 qualifies; 17,001 vs 20,000 does not. Label smaller differences “below threshold,” not “equivalent.” When only one passes, report a correctness win, not a token win. When neither passes, report both failures.
+
+Show the two directions of clear token wins and the below-threshold count alongside the number of both-pass pairs. For these pairs also show total tokens per condition and percentage saved against the larger total, naming the lower-token condition. No both-pass pairs means no matched savings estimate. This is a descriptive comparison of shared successes; it may disproportionately represent easy tasks. Keep the all-attempt estimates and intervals above, including failures. A 15% difference is a practical threshold, not statistical proof or a 15% cost saving. When correctness and efficiency diverge, publish the tradeoff for readers to judge, not an overall winner.
 
 Before any main run, publish a dated registration with the exact harness and upstream SHAs, ledgers, independent task counts, task and prompt hashes, seeds, designated primary model, pricing, pilot-based precision and sample-size calculation, final decision margins, multiplicity policy across studies, budget and stop rules. If the available tasks cannot support that precision, label the study descriptive. Release the frozen schedule and per-attempt scores, interruptions and null results, plus regeneration instructions without secrets. Record every deviation and when it was made.

@@ -4,6 +4,8 @@ Does removing existing comments change how often a coding agent fixes a real dat
 
 **Protocol and harness for review, not a results release.** The example configuration is a pilot, not a preregistered main study. No effect is assumed. Please challenge the design in [Issues](https://github.com/Tiagofv/comment-bench/issues), especially if you find a source of leakage, a false exclusion, or a regression the evaluator would miss. Include the harness commit and task ID. Don't paste API keys or private traces.
 
+**[Proposed study design](METHODOLOGY.md)** — separate real historical repairs from controlled faults, and distinguish ordinary comments from API documentation. This is a proposal for review. The commands below describe the current harness, not the proposed collection methods.
+
 ## Reproduce without paying a model provider
 
 Requires Node 22.9+, npm, Git, tar, Docker with Linux containers and a POSIX shell. Discovery also needs `gh auth login` with read access to public repositories. Use a dedicated machine for untrusted code. Only use trusted local inputs; this is not a hostile-code security boundary.
